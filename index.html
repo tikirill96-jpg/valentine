@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для тебя ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            overflow: hidden;
+            padding: 20px;
+            text-align: center;
+            transition: background 1.5s ease;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+            border: 8px solid #ff7ba3;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+            animation: float 20s linear infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        h1 {
+            color: #d63384;
+            margin-bottom: 25px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.3;
+        }
+        
+        .question {
+            font-size: 2.8rem;
+            color: #e91e63;
+            margin: 30px 0;
+            font-weight: bold;
+            text-shadow: 3px 3px 0px rgba(255, 182, 193, 0.5);
+            animation: heartbeat 1.5s ease-in-out infinite both;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        
+        .btn {
+            padding: 18px 45px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 180px;
+        }
+        
+        .yes-btn {
+            background: linear-gradient(to right, #4CAF50, #2E7D32);
+            color: white;
+            order: 1;
+        }
+        
+        .no-btn {
+            background: linear-gradient(to right, #f44336, #c62828);
+            color: white;
+            position: relative;
+            order: 2;
+            transition: transform 0.2s ease, opacity 0.3s ease;
+        }
+        
+        .yes-btn:hover {
+            background: linear-gradient(to right, #388E3C, #1B5E20);
+            transform: translateY(-5px) scale(1.05);
+        }
+        
+        .no-btn:hover {
+            background: linear-gradient(to right, #d32f2f, #b71c1c);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .result-page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .result-page h2 {
+            color: #d63384;
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hearts {
+            font-size: 3rem;
+            color: #ff4081;
+            margin: 20px 0;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .love-img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            margin: 20px 0;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border: 5px solid #ff7ba3;
+        }
+        
+        .message {
+            font-size: 1.8rem;
+            color: #e91e63;
+            margin-top: 20px;
+            font-weight: bold;
+            padding: 15px;
+            background-color: rgba(255, 235, 238, 0.8);
+            border-radius: 15px;
+            width: 100%;
+        }
+        
+        .background-gif {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            opacity: 0.6;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #888;
+            font-size: 1.2rem;
+        }
+        
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .question { font-size: 2.2rem; }
+            .btn { padding: 15px 35px; font-size: 1.5rem; min-width: 150px; }
+            .result-page h2 { font-size: 2.5rem; }
+            .message { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фоновая гифка -->
+    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Сердечки" class="background-gif">
+    
+    <!-- Первая страница с вопросом -->
+    <div class="container" id="questionPage">
+        <h1><i class="fas fa-heart" style="color:#ff4081; margin-right: 10px;"></i> Для моей самой прекрасной Веронички! <i class="fas fa-heart" style="color:#ff4081; margin-left: 10px;"></i></h1>
+        
+        <div class="question">Любовь моя, будешь ли ты моей Валентинкой?</div>
+        
+        <div class="buttons">
+            <button class="btn yes-btn" id="yesBtn">
+                <i class="fas fa-heart"></i> ДА!
+            </button>
+            <button class="btn no-btn" id="noBtn">
+                <i class="fas fa-times"></i> Нет
+            </button>
+        </div>
+        
+        <div class="footer">
+            Сделано от чистого <i class="fas fa-heart" style="color:#ff4081;"></i> специально для тебя
+        </div>
+    </div>
+    
+    <!-- Вторая страница с ответом -->
+    <div class="container result-page" id="resultPage">
+        <h2>УРА! Ты согласна! 
+        
+      
+        <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" class="love-img">
+        
+        <div class="message">
+            Уверен это был не трудный выбор! Ты сделала меня самым счастливым человеком на свете! 
+            Спасибо, что и в этот год у меня будет самая лучшая валентинка в мире! <i class="fas fa-gift" style="color:#ff4081;"></i>
+        </div>
+        
+        <div class="footer">
+            made by Кирюша <i class="fas fa-heart" style="color:#ff4081;"></i>
+        </div>
+    </div>
+
+    <script>
+        // Получаем элементы со страницы
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionPage = document.getElementById('questionPage');
+        const resultPage = document.getElementById('resultPage');
+        
+        // Варианты поведения кнопки "Нет"
+        let escapeMode = 1; // 1 - увеличивается Да, уменьшается Нет; 2 - Нет перемещается
+        let yesScale = 1;
+        let noScale = 1;
+        let clickCount = 0;
+        
+        // Обработчик для кнопки "Да"
+        yesBtn.addEventListener('click', function() {
+            // Плавно скрываем страницу с вопросом
+            questionPage.style.opacity = '0';
+            questionPage.style.transition = 'opacity 1s ease';
+            
+            setTimeout(function() {
+                questionPage.classList.add('hidden');
+                // Показываем страницу с результатом
+                resultPage.style.display = 'flex';
+                // Меняем фон на более праздничный
+                document.body.style.background = 'linear-gradient(135deg, #ff6b9d, #c779d0, #4bc0c8)';
+                // Меняем гифку на более праздничную
+                document.querySelector('.background-gif').src = 'https://media.tenor.com/5jMO_rnKX-0AAAAM/cute-bear-love.gif';
+            }, 1000);
+        });
+        
+        // Обработчик для кнопки "Нет"
+        noBtn.addEventListener('click', function() {
+            clickCount++;
+            
+            // Переключаем режим после 5 нажатий
+            if (clickCount >= 5) {
+                escapeMode = 2;
+            }
+            
+            if (escapeMode === 1) {
+                // Режим 1: Увеличиваем кнопку Да и уменьшаем кнопку Нет
+                yesScale += 0.1;
+                noScale -= 0.1;
+                
+                yesBtn.style.transform = `scale(${yesScale})`;
+                noBtn.style.transform = `scale(${noScale})`;
+                
+                // Если кнопка Нет стала слишком маленькой, скрываем её
+                if (noScale <= 0.3) {
+                    noBtn.style.opacity = '0';
+                    noBtn.style.pointerEvents = 'none';
+                }
+            } else {
+                // Режим 2: Перемещаем кнопку Нет в случайное место
+                const container = document.querySelector('.buttons');
+                const containerRect = container.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+                
+                // Вычисляем максимальные координаты, чтобы кнопка не выходила за пределы
+                const maxX = containerRect.width - btnRect.width;
+                const maxY = containerRect.height - btnRect.height;
+                
+                // Генерируем случайные координаты
+                const randomX = Math.random() * maxX;
+                const randomY = Math.random() * maxY;
+                
+                // Перемещаем кнопку
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = `${randomX}px`;
+                noBtn.style.top = `${randomY}px`;
+                
+                // Меняем порядок кнопок, чтобы Да всегда была первой
+                document.querySelector('.yes-btn').style.order = '1';
+                noBtn.style.order = '3';
+                
+                // Немного увеличиваем кнопку Да с каждым кликом
+                yesScale += 0.002;
+                yesBtn.style.transform = `scale(${yesScale})`;
+            }
+            
+            // Меняем текст кнопки Да после нескольких нажатий
+            if (clickCount === 1) {
+                yesBtn.innerHTML = '<i class="fas fa-heart"></i> Пожалуйста, скажи ДА!';
+            } else if (clickCount === 2) {
+                yesBtn.innerHTML = '<i class="fas fa-heart"></i> Я буду самым счастливым!';
+            } else if (clickCount === 3) {
+                yesBtn.innerHTML = '<i class="fas fa-heart"></i> Подумай ещё!';
+	    } else if (clickCount === 4) {
+                yesBtn.innerHTML = '<i class="fas fa-heart"></i> Неправильный ответ!';
+	    } else if (clickCount === 5) {
+                yesBtn.innerHTML = '<i class="fas fa-heart"></i> Конечно ДА!!!';
+	    } else if (clickCount === 8) {
+                yesBtn.innerHTML = '<i class="fas fa-heart"></i> Конечно ДА!!!';
+
+            }
+        });
+        
+        // Чтобы кнопка "Нет" не сбегала за экран при изменении размера окна
+        window.addEventListener('resize', function() {
+            if (escapeMode === 2) {
+                noBtn.style.position = 'static';
+                setTimeout(() => {
+                    const event = new Event('click');
+                    noBtn.dispatchEvent(event);
+                }, 10);
+            }
+        });
+    </script>
+</body>
+</html>
